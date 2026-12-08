@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestão de Riscos — Olha AI</title>
+  <link rel="icon" href="logo-olhaai.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topo">
+    <div class="topo-conteudo">
+      <img src="logo-olhaai.png" alt="Logo Olha AI" class="logo">
+      <div>
+        <p class="empresa">OLHA AI · Marketing Digital e Inteligência Artificial</p>
+        <h1>Sistema de Gestão e Classificação de Riscos</h1>
+        <p class="sub">Segurança da Informação</p>
+        <p class="equipe"><span>Equipe:</span> Francisco Sales Teixeira Junior · Silvania Neves da Silva Rocha · Paulo César Ramos</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- CONTADORES -->
+    <section class="cards">
+      <div class="card"><span>Riscos cadastrados</span><strong id="cTotal">0</strong></div>
+      <div class="card"><span>Riscos altos</span><strong id="cAltos">0</strong></div>
+      <div class="card"><span>Riscos críticos</span><strong id="cCriticos">0</strong></div>
+    </section>
+
+    <!-- FORMULÁRIO -->
+    <section class="painel">
+      <h2>Cadastrar risco</h2>
+      <form id="formRisco" autocomplete="off">
+        <div class="grade">
+          <div class="campo">
+            <label for="nome">Nome do risco <small>(clique para ver os problemas comuns)</small></label>
+            <input type="text" id="nome" list="listaProblemas" required placeholder="Ex.: Falha no servidor">
+            <datalist id="listaProblemas"></datalist>
+          </div>
+          <div class="campo">
+            <label for="ativo">Ativo afetado <small>(clique para ver os ativos comuns)</small></label>
+            <input type="text" id="ativo" list="listaAtivos" required placeholder="Ex.: Servidor de vendas">
+            <datalist id="listaAtivos"></datalist>
+          </div>
+          <div class="campo inteiro">
+            <label for="descricao">Descrição do risco</label>
+            <textarea id="descricao" rows="3" required placeholder="Descreva o possível incidente"></textarea>
+          </div>
+          <div class="campo">
+            <label for="probabilidade">Probabilidade</label>
+            <select id="probabilidade" required>
+              <option value="">Selecione</option>
+              <option value="0">Nulo (0)</option>
+              <option value="1">Baixo (1)</option>
+              <option value="2">Moderado (2)</option>
+              <option value="3">Alto (3)</option>
+              <option value="4">Extremo (4)</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="impacto">Impacto</label>
+            <select id="impacto" required>
+              <option value="">Selecione</option>
+              <option value="0">Nulo (0)</option>
+              <option value="1">Baixo (1)</option>
+              <option value="2">Moderado (2)</option>
+              <option value="3">Alto (3)</option>
+              <option value="4">Extremo (4)</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="preventivas">Medidas preventivas</label>
+            <textarea id="preventivas" rows="3" required placeholder="Como reduzir a chance ou o impacto do incidente?"></textarea>
+          </div>
+          <div class="campo">
+            <label for="contingencia">Plano de contingência</label>
+            <textarea id="contingencia" rows="3" required placeholder="O que fazer se o incidente acontecer?"></textarea>
+          </div>
+        </div>
+
+        <!-- RESULTADO DA CLASSIFICAÇÃO -->
+        <div class="resultado" id="resultado" aria-live="polite">
+          Selecione a probabilidade e o impacto para calcular o risco.
+        </div>
+
+        <div class="botoes">
+          <button type="submit" class="btn btn-principal">Cadastrar risco</button>
+          <button type="button" class="btn btn-secundario" id="btnLimpar">Limpar formulário</button>
+          <button type="button" class="btn btn-secundario" id="btnExemplo">Preencher exemplo</button>
+        </div>
+        <p class="nota">Modelo didático: probabilidade + impacto. As faixas de classificação são adotadas para esta atividade, não constituem um padrão universal.</p>
+      </form>
+    </section>
+
+    <!-- LISTA -->
+    <section class="painel">
+      <h2>Riscos cadastrados</h2>
+      <div class="tabela-wrap">
+        <table class="tabela">
+          <thead>
+            <tr>
+              <th>Risco / descrição</th>
+              <th>Ativo</th>
+              <th>Prob.</th>
+              <th>Impacto</th>
+              <th>Pontuação</th>
+              <th>Classificação</th>
+              <th>Prevenção</th>
+              <th>Contingência</th>
+              <th>Ação</th>
+            </tr>
+          </thead>
+          <tbody id="corpoTabela"></tbody>
+        </table>
+      </div>
+      <p class="vazio" id="vazio">Nenhum risco cadastrado ainda.</p>
+      <p class="nota">Os registros ficam salvos neste navegador (LocalStorage). Use apenas dados fictícios.</p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <img src="logo-olhaai.png" alt="" class="logo-mini">
+    <span>Olha AI Marketing Digital e Inteligência Artificial · Francisco Sales Teixeira Junior, Silvania Neves da Silva Rocha e Paulo César Ramos</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
